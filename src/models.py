@@ -24,7 +24,7 @@ import math
 **Loading Data**
 """
 
-path = 'gallaston.csv'
+path = '../data/gallstone.csv'
 df = pd.read_csv(path)
 pd.set_option('display.max_columns', None)
 df.head()
