@@ -1,0 +1,111 @@
+\section{Results and Discussion}
+
+This section presents and discusses the experimental results obtained from multiple machine learning classifiers evaluated on the gallstone prediction dataset, both before and after hyperparameter optimization. All models were assessed using four standard performance metrics: accuracy, precision, recall, and F1 score, providing a comprehensive evaluation of classification performance across the binary target variable (Gallstone Status: 0 = No Gallstone, 1 = Gallstone).
+
+As shown in Table \ref{tab:ml_performance}, among the ten classifiers evaluated prior to hyperparameter tuning, the XGBoost (XGB) classifier achieved the highest performance across all metrics, attaining an accuracy, precision, recall, and F1 score of 0.8750 each. Logistic Regression (LR) ranked second with an accuracy of 0.8594 and an F1 score of 0.8593, followed by Stochastic Gradient Descent (SGD) in third place with an accuracy of 0.8281 and an F1 score of 0.8277. Support Vector Machine (SVM), AdaBoost (ABC), and Random Forest (RF) all achieved identical accuracies of 0.7969, while Gradient Boosting (GB), Na\"{\i}ve Bayes (NB), K-Nearest Neighbors (KNN), and Decision Tree (DT) delivered progressively lower performance, with DT yielding the weakest results across all metrics (accuracy = 0.6250, F1 = 0.6246). The consistent superiority of ensemble-based methods, particularly XGBoost, over simpler classifiers suggests that the feature interactions present in this dataset benefit from the gradient boosting framework's capacity to model complex, non-linear relationships.
+
+\begin{table}[htbp]
+\centering
+\caption{Performance of the ML classifiers}
+\label{tab:ml_performance}
+\begin{tabular}{clcccc}
+\toprule
+\textbf{Model} & \textbf{Classifier} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 Score} \\
+\midrule
+1 & XGB & 0.8750 & 0.8750 & 0.8750 & 0.8750 \\
+2 & LR & 0.8594 & 0.8597 & 0.8594 & 0.8593 \\
+3 & SGD & 0.8281 & 0.8310 & 0.8281 & 0.8277 \\
+4 & SVM & 0.7969 & 0.8118 & 0.7969 & 0.7944 \\
+5 & ABC & 0.7969 & 0.7995 & 0.7969 & 0.7964 \\
+6 & RF & 0.7969 & 0.7995 & 0.7969 & 0.7964 \\
+7 & GB & 0.7656 & 0.7790 & 0.7656 & 0.7628 \\
+8 & NB & 0.7500 & 0.7591 & 0.7500 & 0.7478 \\
+9 & KNN & 0.7344 & 0.7807 & 0.7344 & 0.7229 \\
+10 & DT & 0.6250 & 0.6255 & 0.6250 & 0.6246 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Given XGBoost's dominant pre-tuning performance, Grid Search Cross-Validation was applied to systematically optimize its hyperparameters across a defined search space encompassing \texttt{n\_estimators}, \texttt{max\_depth}, \texttt{learning\_rate}, \texttt{subsample}, and \texttt{colsample\_bytree}, totaling 108 candidate configurations evaluated over 5-fold cross-validation (540 fits). The optimal configuration identified was: \texttt{colsample\_bytree} = 1.0, \texttt{learning\_rate} = 0.2, \texttt{max\_depth} = 3, \texttt{n\_estimators} = 200, and \texttt{subsample} = 0.8. 
+
+\begin{table}[htbp]
+\centering
+\caption{Performance of the XGB after Hyperparameter Tuning}
+\label{tab:xgb_performance}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 Score} \\
+\midrule
+XGB (Tuned) & 0.8906 & 0.8788 & 0.9063 & 0.8923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Following tuning (Table \ref{tab:xgb_performance}), the XGBoost model demonstrated a notable improvement, achieving an accuracy of 0.8906, precision of 0.8788, recall of 0.9063, and F1 score of 0.8923, representing consistent gains across all metrics compared to its pre-tuning baseline. While hyperparameter tuning was subsequently applied to the remaining classifiers, none yielded statistically meaningful improvements, and therefore their post-tuning results were excluded from the comparative analysis to maintain clarity and conciseness.
+
+Given the relatively modest size of the dataset (319 instances, 39 features), 5-fold cross-validation was employed throughout the evaluation pipeline to mitigate the risk of overfitting and to ensure that reported performance estimates are robust and generalizable. The cross-validation results corroborated the hold-out test set findings, confirming that the optimized XGBoost model consistently delivers balanced and reliable performance across all evaluation folds, reinforcing its suitability as the final predictive model for this clinical classification task.
+
+Finally, to address the interpretability limitations inherent to ensemble black-box models such as XGBoost, SHAP and LIME (Local Interpretable Model-Agnostic Explanations) were employed to provide global and instance-level explanations of the model's decision-making process. This analysis, discussed in the following section, identifies the most influential biomarkers driving individual predictions and offers clinically meaningful insights into the factors associated with gallstone occurrence in this patient cohort.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/SHAP_summary_bar_plot.png}
+\caption{Mean absolute SHAP values: XGBoost}
+\label{fig:shap_bar}
+\end{figure}
+
+The presented graph in Figure \ref{fig:shap_bar} is a SHAP (SHapley Additive exPlanations) summary plot, specifically a bar chart depicting the mean absolute SHAP values for each feature in an XGBoost Classifier model trained to predict gallstone status (a binary outcome: 0 for absence and 1 for presence). SHAP values, rooted in cooperative game theory, quantify the contribution of each feature to the model's predictions by calculating the marginal impact of including or excluding a feature across all possible coalitions of features. In this plot, features are ranked vertically in descending order of their average impact on the model output magnitude, measured as mean(|SHAP value|), which represents the absolute average influence of each feature on the predicted probability of gallstone presence. For instance, C-Reactive Protein (CRP) exhibits the highest mean SHAP value (approximately 1.45), indicating it has the strongest overall effect on the model's decisions, followed by Vitamin D (around 1.25) and Visceral Muscle Area (VMA) (Kg) (about 1.0). Lower-ranked features like Body Mass Index (BMI) show minimal impact (near 0.25), suggesting they contribute less to differentiating gallstone status.
+
+This visualization aids in interpreting the "black-box" nature of complex models like XGBoost by providing transparent, instance-agnostic insights into feature importance and behavior. Unlike traditional feature importance metrics (e.g., Gini impurity or permutation importance), SHAP offers a unified, model-agnostic framework that decomposes predictions into additive contributions, ensuring consistency and local accuracy. By highlighting which clinical and biochemical markers—such as inflammation indicators (CRP), nutritional factors (Vitamin D), and body composition metrics (VMA, ECF/TBW)—most significantly drive predictions, the plot enables clinicians and researchers to understand the model's decision-making process, identify potential biomarkers for gallstone risk, and validate biological plausibility. For example, high CRP values may positively influence predictions toward gallstone presence due to its association with inflammation, while features like BMI have negligible effects, aligning with domain knowledge that obesity alone may not be a dominant predictor when controlling for other visceral factors. Overall, SHAP enhances model trustworthiness in medical applications by facilitating post-hoc explainability, supporting feature selection for future iterations, and bridging the gap between machine learning outputs and clinical interpretability, thereby promoting ethical and reliable AI-driven diagnostics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/SHAP_summary_plot.png}
+\caption{SHAP summary plot: XGBoost}
+\label{fig:shap_summary}
+\end{figure}
+
+The SHAP summary plot in Figure \ref{fig:shap_summary} provides a global visualization of feature contributions in an XGBoost Classifier model for predicting binary gallstone status (0: absence, 1: presence) from a 319-sample, 38-feature clinical dataset, indicating each feature's directional impact via SHAP values on the x-axis (-2 to +2), where positive values increase the likelihood of gallstone presence; features are ranked by mean absolute importance, with C-Reactive Protein (CRP) leading, followed by Vitamin D, Visceral Muscle Area (VMA) in kg, and Extracellular Fluid/Total Body Water (ECF/TBW), while Body Mass Index (BMI) shows the least influence. Dots in the beeswarm represent individual test samples, colored by feature value (red for high, blue for low), revealing patterns such as high CRP levels (red dots) pushing predictions toward positive outcomes and low Vitamin D (blue dots on positive axis) associated with higher risk. The plot highlights the model's emphasis on inflammation (CRP), nutrition (Vitamin D), and body composition metrics as key drivers, capturing nonlinear relationships effectively; for the dataset, it uncovers associations like metabolic and inflammatory factors in gallstone etiology, with minimal effects from anthropometrics like BMI suggesting redundancies; results align with clinical knowledge, exposing potential biases or limitations. This aids model interpretation by demystifying the black-box XGBoost, facilitating biomarker prioritization (e.g., CRP for screening), hypothesis generation (e.g., Vitamin D deficiencies), and refinement (e.g., pruning low-impact features like BMI) for enhanced trust and ethical deployment in diagnostics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/WaterFall.png}
+\caption{SHAP Waterfall plot: XGBoost on a specific instance}
+\label{fig:shap_waterfall}
+\end{figure}
+
+The provided SHAP waterfall plot in Figure \ref{fig:shap_waterfall} offers a granular, local explanation of the XGBoost model's prediction for a specific instance in the dataset, detailing how individual feature values drive the transition from the expected base value to the final predicted output. Starting from the base value $E[f(X)] = 0.142$, which represents the average prediction across the entire training set, each horizontal bar illustrates the additive contribution of a specific feature to the final prediction of $f(x) = 4.312$. Red bars indicate features that increase the probability of a positive gallstone status (Class 1), while blue bars represent features that decrease this probability. In this particular case, C-Reactive Protein (CRP) and Aspartate Aminotransferase (AST) exert strong positive influences, significantly shifting the model toward a positive diagnosis. Conversely, the Extracellular Fluid/Total Body Water (ECF/TBW) ratio provides a substantial negative contribution, acting as the primary counterbalance in the decision-making process. This visualization is critical for establishing individual-level interpretability, as it allows clinicians to trace the exact rationale behind a single prediction, effectively demonstrating how the model weighs specific biomarkers and body composition metrics to arrive at a personalized diagnostic conclusion.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/LIME.png}
+\caption{LIME explanation plot for a specific patient prediction}
+\label{fig:lime_plot}
+\end{figure}
+
+The LIME (Local Interpretable Model-Agnostic Explanations) visualization presented in Figure \ref{fig:lime_plot} illustrates the local explanation for a single patient prediction made by the XGBoost classifier trained to predict gallstone status (0 = No Gallstone, 1 = Gallstone). In this particular instance, the model predicts Gallstone with a near-certain probability of 0.99, and the LIME plot decomposes this prediction by quantifying the contribution of each feature toward either class. The orange bars represent features pushing the prediction toward the Gallstone class, while the blue bars indicate features pulling toward No Gallstone. C-Reactive Protein (CRP = 1.00) emerges as the strongest positive contributor (weight: 0.21), reflecting its well-established role as an inflammatory biomarker, followed by Vitamin D (-0.95), Aspartate Aminotransferase (AST = -1.26), Low Density Lipoprotein (LDL = -0.80), Bone Mass (BM = -1.01), and Visceral Muscle Area (VMA = -0.35), all contributing positively to the gallstone prediction despite their negative standardized values, suggesting that these below-normal biomarker levels are characteristic of the gallstone phenotype in this cohort. Conversely, Extracellular Fluid/Total Body Water ratio (ECF/TBW = 1.20) acts as a counterbalancing feature favoring the No Gallstone class (weight: 0.18), alongside Creatinine, Alkaline Phosphatase (ALP), and Intracellular Water (ICW). LIME is particularly valuable for interpreting complex, non-linear black-box models such as XGBoost because it fits a locally faithful linear surrogate model in the neighborhood of the instance being explained, thereby providing clinically meaningful, instance-level transparency that global feature importance metrics cannot offer, and enabling clinicians to understand not merely which features matter on average but precisely how and to what degree each biomarker influenced a specific patient's diagnosis.
+
+\begin{table*}[htbp]
+\centering
+\caption{Comparison with other methods in recent studies using Tabular Data}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccc}
+\toprule
+\textbf{Reference} & \textbf{Title} & \textbf{Technique/Best Model} & \textbf{Accuracy} & \textbf{Implemented XAI} \\
+\midrule
+Esen et al. \cite{esen2024early} & Early prediction of gallstone disease with a machine learning-based method... & GB & 85.42\% & No \\
+Hossain et al. \cite{hossain2025new} & A New Ensemble Learning Approach for Non-Invasive Gallstone Risk Prediction & Ensemble & 88.40\% & No \\
+Jamal et al. \cite{jamal2025optimized} & An Optimized Machine Learning Framework Using Slime Mould Algorithm... & SVM & 80.21\% & No \\
+Sarker et al. \cite{sarker2025gallstone}  & Gallstone Classification Using Random Forest Optimized by Sand Cat Swarm... & RF & 81.25\% & Yes \\
+Zeqo et al. \cite{zeqo2024metaheuristic} & A Metaheuristic and Machine Learning-based Algorithm for Predicting Gallstone & ANN & 86.10\% & No \\
+Indirani et al. \cite{indirani2025gallstone} & Gallstone Disease Prediction Using Clinical and Biochemical Features... & XGB & 87.50\% & Yes \\
+Author(s) \cite{bayesian2025hybrid} & Bayesian Hybrid Machine Learning of Gallstone Risk & BART & 82.56\% & No \\
+Li et al. \cite{li2025feature} & Feature Extraction and Stacking Model Analysis for Gallstone Disease... & Stacking Ensemble (RF, XGB, SVM) & 81.20\% & No \\
+\midrule
+\textbf{Our Model} & \textbf{Interpretable ML for Gallstone Status Prediction...} & \textbf{XGB} & \textbf{89.06\%} & \textbf{Yes} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+A comparative analysis of existing studies on gallstone prediction reveals that our proposed model achieves competitive and state-of-the-art performance across both classification accuracy and model interpretability (Table \ref{tab:comparison}). Esen et al. employed a Gradient Boosting classifier achieving 85.42\% accuracy without any explainability framework. A recent ensemble learning approach reported 88.4\% accuracy but similarly lacked interpretability mechanisms. An SVM-based framework optimized via the Slime Mould Algorithm attained only 80.21\%, while a Random Forest model optimized by Sand Cat Swarm Optimization achieved 81.25\%, incorporating SHAP and DiCE for interpretability, making it one of the few prior works to address explainability. An ANN-based metaheuristic approach reached 86.1\% without explainability, and a stacking ensemble combining RF, XGB, and SVM yielded 81.20\% with no interpretability analysis. A Bayesian Hybrid approach achieved 82.56\% without XAI integration. Notably, a closely related study utilizing XGBoost with ensemble learning techniques reported 87.50\% accuracy with explainability support. In contrast, our optimized XGBoost model achieves the highest accuracy of 89.06\% among all compared methods, while also incorporating both SHAP and LIME explainability frameworks to transparently interpret the model's decision-making process. This dual application of XAI techniques not only enhances predictive performance but also builds clinical trust by revealing the biomarkers most influential in gallstone prediction, an aspect that the majority of existing studies have overlooked, underscoring the significance and contribution of our work to the field.
