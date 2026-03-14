@@ -2,103 +2,23 @@
 
 \subsection{Overview of Proposed Methodology}
 
-The presented approach takes a systematic machine learning flow to forecast gallstone disease through the use of clinical and bioimpedance-related data. The first step is data visualization and data cleaning after which one understands the data distribution and eliminates inconsistencies. The data set is then separated into training and testing sets then a preprocessing phase which consists of steps like feature selection, outlier detection and treatment and data normalization. 
+\textbf{1. Data Cleaning and Visualization} \\
+Data was initially analyzed in order to see how each attribute was distributed and how it was quality. The data cleaning operations were used to determine and address missing values, duplicate data, and possible inconsistencies. This was done by visualization tools like distribution plots, scatter plots and other exploratory tools to gain some understanding in the distribution of features and the overall data characteristics.
 
-The XGB, GB, LR, RF, ABC, KNN, SGD, DT, SVM, and NB are among several machine learning algorithms trained on the training dataset. The models produce predictions and their results are measured to determine the model that works best. The chosen model is then hyperparameter tuned and cross-validated in order to enhance generalization and reliability.
+\textbf{2. Preprocessing} \\
+Data preprocessing was performed to prepare the dataset for machine learning modeling. This step involved outlier detection and capping with the IQR method, feature selection with the correlation-based filtering by eliminating features with the correlation coefficient bigger than 0.90, and feature scaling with the standardization techniques.
 
-Lastly, the optimized model is tested based on the common performance measures such as Accuracy, Precision, Recall, and F1 Score. Explainable Artificial Intelligence (XAI) methods, including SHAP and LIME, are used to make the process of the model transparent and interpretable, allowing clinicians to interpret the impact of various features on the model prediction.
+\textbf{3. Split Dataset} \\
+The cleaned dataset was separated into training and test sets in the 80 percent 20 percent ratio respectively to analyze the model performance.
 
-\subsection{Gallstone Dataset}
+\textbf{4. Train, Test, and Select Best Model} \\
+In this stage, ten different machine learning models were applied to identify the model with the highest accuracy. These models were XGB, GB, LR, RF, ABC, DT, SVM, SGD, KNN and NB. XGB was chosen as the most effective model after comparing the accuracy among all the models.
 
-This is a retrospective study that employs a complete and balanced 319 participants (161 with gallstones and 158 healthy) dataset gathered in the Ankara VM Medical Park Hospital (Ethics Approval: E2-23-4632). The dataset encompasses 38 characteristics in three major categories: demographics (e.g., age, BMI), bioimpedance body composition (e.g., visceral fat area, extracellular water), and lab blood tests (e.g., CRP, Vitamin D, AST). Since there are no missing values in the dataset and it is ideally balanced, it presents a strong base for training non-invasive predictive machine learning models that do not involve complicated imputation techniques.
+\textbf{5. Hyperparameter Tuning} \\
+After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.48\textwidth]{figures/Methodoly Flowchart.png}
-\caption{Suggested flowchart of a methodology to predict the presence of gallstones disease.}
-\label{fig:methodology_flowchart}
-\end{figure}
+\textbf{6. Cross Validation} \\
+To ensure model reliability and generalization, k-fold cross-validation was applied during the training time, where the value of k was set to 5. In this technique, the training dataset is divided into five folds, and the model is trained and validated iteratively across these folds. The final performance is obtained by averaging each results, which decreases bias and overfitting at the same time improving model stability.
 
-\subsection{Machine Learning Algorithms}
-
-\textbf{XGB (Extreme Gradient Boosting)} \\
-XGBoost is a very efficient ensemble learning methodology that constructs decision trees which are optimized sequentially to minimize a penalized objective function. The objective function at step $t$ is a loss function $l$ that is differentiable and a penalty term $\Omega$:
-\begin{equation}
-\mathcal{L}^{(t)} = \sum_{i=1}^n l(y_i, \hat{y}_i^{(t-1)} + f_t(x_i)) + \Omega(f_t)
-\end{equation}
-
-\textbf{GB (Gradient Boosting)} \\
-Gradient Boosting builds a group of weak learners successively, as the successive models are adjusted to the remaining errors of the prior ensemble. The model re-calculates its forecasts by moving toward the negative gradient to a minimum for a specified loss function.
-
-\textbf{LR (Logistic Regression)} \\
-Logistic Regression is a basic statistical procedure that approximates the likelihood of a dichotomous occurrence. It models the likelihood $p$ of the presence of gallstones based on the sigmoid function given input features $X$:
-\begin{equation}
-p(X) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \dots + \beta_n X_n)}}
-\end{equation}
-
-\textbf{RF (Random Forest)} \\
-Random Forest is a bagging ensemble algorithm that constructs several independent decision trees based on random subsets of data and features. The last classification forecast is decided by the combination of voting on the majority across all generated trees.
-
-\textbf{ABC (AdaBoost Classifier)} \\
-AdaBoost uses repetitive training of weak classifiers with heavy weight on cases that had been wrongly categorized in earlier rounds. The final strong classifier combines these weak learners weighted by their respective clinical accuracy.
-
-\textbf{KNN (K-Nearest Neighbors)} \\
-K-Nearest Neighbors is a non-parametric distance-based classification algorithm which classifies a sample according to the majority class of its nearest neighbors in the feature space, usually computed with the Euclidean distance measure.
-
-\textbf{NB (Naive Bayes)} \\
-Naive Bayes is a probabilistic classifier that uses Bayes' theorem, assuming strict conditional independence between input features. It gives the diagnosis as a result of calculating and maximizing the posterior probability of each class.
-
-\textbf{SVM (Support Vector Machine)} \\
-Support Vector Machine is a powerful classification algorithm which views by locating the best hyperplane - a flat boundary that maximizes the distance between the various classes in the feature space. It intends to maximize distance between the decision boundary and the nearest data points.
-
-\textbf{SGD (Stochastic Gradient Descent)} \\
-The optimisation method, Stochastic Gradient Descent, is very effectively used method that is used to train linear classifiers. Instead of calculating the mistake in the whole data simultaneously, it re-estimates the model weights are updated on a sample by sample basis, making it very fast.
-
-\textbf{DT (Decision Tree)} \\
-A Decision Tree is a tree-like model and is an intuitive one which divides the subsets of dataset depending on feature values, like a flowchart of yes/no rules. Though it is extremely easy to interpret and visualize, and is also an elementary building-block of more powerful ensemble algorithms such as Random Forest and XGBoost.
-
-\subsection{Techniques of Performance Measure}
-
-To determine the performance of the binary classification models, Precision, Recall, F1-score, and Accuracy were estimated on the basis of the confusion matrix. Let:
-\begin{itemize}
-    \item \textbf{TP (True Positive)}: The cases of gallstones correctly predicted (1)
-    \item \textbf{TN (True Negative)}: Non-gallstone correctly predicted cases (0)
-    \item \textbf{FP (False Positive)}: There are cases of gallstones falsely predicted
-    \item \textbf{FN (False Negative)}: Overlooked cases of gallstones
-\end{itemize}
-
-\textbf{Accuracy} \\
-Accuracy is used to measure the total percentage of correctly classified cases in all samples. It provides a general pointer to model performance.
-\begin{equation}
-Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
-\end{equation}
-Despite the fact that accuracy provides a general evaluation, it can be distorting in case of an imbalanced dataset.
-
-\textbf{Precision} \\
-Precision is the percentage of the correct prediction positive cases. Among all the predicted positive cases, it reflects the consistency of good prognostications.
-\begin{equation}
-Precision = \frac{TP}{TP + FP}
-\end{equation}
-High precision implies that in cases where the model predicts the presence of gallstones (1), it is most likely to be correct.
-
-\textbf{Recall (Sensitivity)} \\
-Sensitivity or Recall is the measure of the proportion of actual positive cases which are successfully detected by the model.
-\begin{equation}
-Recall = \frac{TP}{TP + FN}
-\end{equation}
-In medical diagnosis tasks, one of the most important is recall, which is especially needed as it indicates the capability of the model to identify patients with gallstone disease appropriately.
-
-\textbf{F1-Score} \\
-Precision and recall harmonic mean is the F1-score. It is a balanced evaluation as well as when false positive and false negative counts are equalized.
-\begin{equation}
-F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
-\end{equation}
-The F1-score is particularly applicable in binary medical classification issues in which there is a trade-off between precision and recall.
-
-\subsection{Discussion of the explainable AI tools}
-
-\textbf{SHAP} \\
-SHAP (SHapley Additive exPlanations) is an explainability cooperative game theory framework. It assigns each feature a value (Shapley value) of importance of a particular prediction, providing global feature importance and instance-level transparency.
-
-\textbf{LIME} \\
-LIME (Local Interpretable Model-agnostic Explanations) interprets personal predictions using a less-complicated, understandable surrogate model (as with linear regression) locally about the predicted instance. It assists clinicians with knowledge about the precise features used to diagnose a certain patient.
+\textbf{7. Explainable AI Analysis} \\
+Lastly, the model performance was assessed, and explainable artificial intelligence techniques, including SHAP and LIME, were used to interpret the model's predictions process and make the results more understandable and trustworthy for users.
