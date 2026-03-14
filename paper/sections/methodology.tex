@@ -1,85 +1,104 @@
 \section{Materials and Methods}
 
+\subsection{Overview of Proposed Methodology}
+
+The presented approach takes a systematic machine learning flow to forecast gallstone disease through the use of clinical and bioimpedance-related data. The first step is data visualization and data cleaning after which one understands the data distribution and eliminates inconsistencies. The data set is then separated into training and testing sets then a preprocessing phase which consists of steps like feature selection, outlier detection and treatment and data normalization. 
+
+The XGB, GB, LR, RF, ABC, KNN, SGD, DT, SVM, and NB are among several machine learning algorithms trained on the training dataset. The models produce predictions and their results are measured to determine the model that works best. The chosen model is then hyperparameter tuned and cross-validated in order to enhance generalization and reliability.
+
+Lastly, the optimized model is tested based on the common performance measures such as Accuracy, Precision, Recall, and F1 Score. Explainable Artificial Intelligence (XAI) methods, including SHAP and LIME, are used to make the process of the model transparent and interpretable, allowing clinicians to interpret the impact of various features on the model prediction.
+
 \subsection{Gallstone Dataset}
 
-The dataset used in this study was obtained from the Internal Medicine Outpatient Clinic of Ankara VM Medical Park Hospital and covers the period from June 2022 to June 2023. It consists of records from 319 participants, among whom 161 were clinically diagnosed with gallstone disease. Ethical approval for data collection was granted by the Ankara City Hospital Ethics Committee (Approval No. E2-23-4632).
-
-A total of 38 variables are included in the dataset, representing demographic, bioimpedance, and laboratory measurements. The demographic attributes comprise age, sex, height, weight, and BMI. Bioimpedance parameters include total body water, extracellular water, intracellular water, muscle mass, fat mass, protein, visceral fat area, and hepatic fat. Laboratory indicators consist of glucose, total cholesterol, HDL, LDL, triglycerides, AST, ALT, ALP, creatinine, GFR, CRP, hemoglobin, and vitamin D.
-
-The dataset is complete, with no missing entries, and maintains a balanced distribution between gallstone and non-gallstone cases. As a result, no additional data balancing or imputation procedures were required. These characteristics make the dataset well-suited for developing machine learning models aimed at predicting gallstone disease using non-imaging clinical features.
+This is a retrospective study that employs a complete and balanced 319 participants (161 with gallstones and 158 healthy) dataset gathered in the Ankara VM Medical Park Hospital (Ethics Approval: E2-23-4632). The dataset encompasses 38 characteristics in three major categories: demographics (e.g., age, BMI), bioimpedance body composition (e.g., visceral fat area, extracellular water), and lab blood tests (e.g., CRP, Vitamin D, AST). Since there are no missing values in the dataset and it is ideally balanced, it presents a strong base for training non-invasive predictive machine learning models that do not involve complicated imputation techniques.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\textwidth]{figures/Methodoly Flowchart.png}
-\caption{Proposed methodology flowchart for gallstone disease prediction.}
+\caption{Suggested flowchart of a methodology to predict the presence of gallstones disease.}
 \label{fig:methodology_flowchart}
 \end{figure}
 
 \subsection{Machine Learning Algorithms}
 
 \textbf{XGB (Extreme Gradient Boosting)} \\
-XGBoost is a powerful ensemble learning algorithm based on gradient boosting of decision trees. In this study, it was applied to perform binary classification, where the objective is to predict the probability of gallstone presence (class 1) versus absence (class 0). XGBoost sequentially builds trees that correct the errors of previous trees while incorporating regularization to prevent overfitting. Its efficiency and strong predictive capability make it well-suited for structured clinical data.
+XGBoost is a very efficient ensemble learning methodology that constructs decision trees which are optimized sequentially to minimize a penalized objective function. The objective function at step $t$ is a loss function $l$ that is differentiable and a penalty term $\Omega$:
+\begin{equation}
+\mathcal{L}^{(t)} = \sum_{i=1}^n l(y_i, \hat{y}_i^{(t-1)} + f_t(x_i)) + \Omega(f_t)
+\end{equation}
 
 \textbf{GB (Gradient Boosting)} \\
-Gradient Boosting constructs an ensemble of weak learners in a sequential manner, where each new model minimizes the residual errors of the previous one. For this binary classification task, Gradient Boosting optimizes a suitable loss function (e.g., logistic loss) to distinguish between gallstone-positive and gallstone-negative cases. It is effective in capturing nonlinear relationships among clinical features.
+Gradient Boosting builds a group of weak learners successively, as the successive models are adjusted to the remaining errors of the prior ensemble. The model re-calculates its forecasts by moving toward the negative gradient to a minimum for a specified loss function.
 
 \textbf{LR (Logistic Regression)} \\
-Logistic Regression is a widely used statistical method for binary outcome prediction. It models the probability of gallstone presence (class 1) using the logistic (sigmoid) function. Due to its interpretability and simplicity, Logistic Regression was included as a baseline model to compare performance with more complex ensemble methods.
+Logistic Regression is a basic statistical procedure that approximates the likelihood of a dichotomous occurrence. It models the likelihood $p$ of the presence of gallstones based on the sigmoid function given input features $X$:
+\begin{equation}
+p(X) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \dots + \beta_n X_n)}}
+\end{equation}
 
 \textbf{RF (Random Forest)} \\
-Random Forest is a bagging-based ensemble algorithm that generates multiple decision trees using bootstrap sampling and random feature selection. In this binary classification framework, the final prediction is determined through majority voting across trees. Random Forest helps reduce variance and improves generalization performance.
+Random Forest is a bagging ensemble algorithm that constructs several independent decision trees based on random subsets of data and features. The last classification forecast is decided by the combination of voting on the majority across all generated trees.
 
 \textbf{ABC (AdaBoost Classifier)} \\
-AdaBoost is a boosting technique that iteratively trains weak classifiers while giving higher importance to misclassified samples. For the binary gallstone classification task, AdaBoost enhances decision boundaries by focusing on difficult-to-classify cases, thereby improving predictive accuracy.
+AdaBoost uses repetitive training of weak classifiers with heavy weight on cases that had been wrongly categorized in earlier rounds. The final strong classifier combines these weak learners weighted by their respective clinical accuracy.
 
 \textbf{KNN (K-Nearest Neighbors)} \\
-K-Nearest Neighbors is a distance-based classification method that assigns a class label based on the majority vote of the k nearest samples in the feature space. In this study, it was used to classify patients into gallstone-positive (1) or gallstone-negative (0) categories based on similarity to neighboring instances.
+K-Nearest Neighbors is a non-parametric distance-based classification algorithm which classifies a sample according to the majority class of its nearest neighbors in the feature space, usually computed with the Euclidean distance measure.
 
 \textbf{NB (Naive Bayes)} \\
-Naive Bayes classifier is a probabilistic model derived from Bayes' theorem under the assumption of conditional independence among features. For binary classification, it computes posterior probabilities for both classes (0 and 1) and assigns the label with the highest probability. Despite its simplicity, it often performs competitively in medical prediction tasks.
+Naive Bayes is a probabilistic classifier that uses Bayes' theorem, assuming strict conditional independence between input features. It gives the diagnosis as a result of calculating and maximizing the posterior probability of each class.
 
-\subsection{Performance Measure Techniques}
+\textbf{SVM (Support Vector Machine)} \\
+Support Vector Machine is a powerful classification algorithm which views by locating the best hyperplane - a flat boundary that maximizes the distance between the various classes in the feature space. It intends to maximize distance between the decision boundary and the nearest data points.
 
-To evaluate the performance of the binary classification models, Accuracy, Precision, Recall, and F1-score were computed based on the confusion matrix. Let:
+\textbf{SGD (Stochastic Gradient Descent)} \\
+The optimisation method, Stochastic Gradient Descent, is very effectively used method that is used to train linear classifiers. Instead of calculating the mistake in the whole data simultaneously, it re-estimates the model weights are updated on a sample by sample basis, making it very fast.
+
+\textbf{DT (Decision Tree)} \\
+A Decision Tree is a tree-like model and is an intuitive one which divides the subsets of dataset depending on feature values, like a flowchart of yes/no rules. Though it is extremely easy to interpret and visualize, and is also an elementary building-block of more powerful ensemble algorithms such as Random Forest and XGBoost.
+
+\subsection{Techniques of Performance Measure}
+
+To determine the performance of the binary classification models, Precision, Recall, F1-score, and Accuracy were estimated on the basis of the confusion matrix. Let:
 \begin{itemize}
-    \item \textbf{TP (True Positive)}: Correctly predicted gallstone cases (1)
-    \item \textbf{TN (True Negative)}: Correctly predicted non-gallstone cases (0)
-    \item \textbf{FP (False Positive)}: Incorrectly predicted gallstone cases
-    \item \textbf{FN (False Negative)}: Missed gallstone cases
+    \item \textbf{TP (True Positive)}: The cases of gallstones correctly predicted (1)
+    \item \textbf{TN (True Negative)}: Non-gallstone correctly predicted cases (0)
+    \item \textbf{FP (False Positive)}: There are cases of gallstones falsely predicted
+    \item \textbf{FN (False Negative)}: Overlooked cases of gallstones
 \end{itemize}
 
 \textbf{Accuracy} \\
-Accuracy measures the overall proportion of correctly classified instances among all samples. It provides a general indication of model performance.
+Accuracy is used to measure the total percentage of correctly classified cases in all samples. It provides a general pointer to model performance.
 \begin{equation}
 Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
 \end{equation}
-Although accuracy gives an overall assessment, it may be misleading when the dataset is imbalanced.
+Despite the fact that accuracy provides a general evaluation, it can be distorting in case of an imbalanced dataset.
 
 \textbf{Precision} \\
-Precision measures the proportion of correctly predicted positive cases among all predicted positive cases. It reflects the reliability of positive predictions.
+Precision is the percentage of the correct prediction positive cases. Among all the predicted positive cases, it reflects the consistency of good prognostications.
 \begin{equation}
 Precision = \frac{TP}{TP + FP}
 \end{equation}
-In the context of gallstone prediction, high precision indicates that when the model predicts gallstone presence (1), it is likely to be correct.
+High precision implies that in cases where the model predicts the presence of gallstones (1), it is most likely to be correct.
 
 \textbf{Recall (Sensitivity)} \\
-Recall, also known as sensitivity, measures the proportion of actual positive cases that are correctly identified by the model.
+Sensitivity or Recall is the measure of the proportion of actual positive cases which are successfully detected by the model.
 \begin{equation}
 Recall = \frac{TP}{TP + FN}
 \end{equation}
-For medical diagnosis tasks, recall is particularly important, as it reflects the model's ability to correctly detect patients with gallstone disease.
+In medical diagnosis tasks, one of the most important is recall, which is especially needed as it indicates the capability of the model to identify patients with gallstone disease appropriately.
 
 \textbf{F1-Score} \\
-The F1-score is the harmonic mean of precision and recall. It provides a balanced evaluation when both false positives and false negatives are important.
+Precision and recall harmonic mean is the F1-score. It is a balanced evaluation as well as when false positive and false negative counts are equalized.
 \begin{equation}
 F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 \end{equation}
-The F1-score is especially useful in binary medical classification problems where a trade-off exists between precision and recall.
+The F1-score is particularly applicable in binary medical classification issues in which there is a trade-off between precision and recall.
 
-\subsection{Description of the Explainable AI tools}
+\subsection{Discussion of the explainable AI tools}
 
 \textbf{SHAP} \\
-SHAP (SHapley Additive exPlanations) is an explainable artificial intelligence technique used to interpret complex machine learning models by measuring the contribution of each feature to the prediction output. It is based on cooperative game theory and computes Shapley values to distribute the prediction among input features fairly and consistently. SHAP provides both global and local interpretability, allowing researchers to understand overall feature importance as well as feature influence on individual predictions. In medical prediction tasks, such as disease classification, SHAP helps increase model transparency and trustworthiness by identifying which clinical features strongly affect the model decision.
+SHAP (SHapley Additive exPlanations) is an explainability cooperative game theory framework. It assigns each feature a value (Shapley value) of importance of a particular prediction, providing global feature importance and instance-level transparency.
 
 \textbf{LIME} \\
-LIME (Local Interpretable Model-agnostic Explanations) is a model-agnostic interpretability method that explains individual predictions by approximating complex machine learning models with simpler surrogate models around a specific data instance. It works by perturbing input features and observing the corresponding changes in prediction output to estimate local feature importance. LIME is particularly useful for understanding why a model made a specific decision rather than explaining the entire model behavior. In healthcare-related prediction problems, LIME assists clinicians and researchers by providing intuitive local explanations of model predictions.
+LIME (Local Interpretable Model-agnostic Explanations) interprets personal predictions using a less-complicated, understandable surrogate model (as with linear regression) locally about the predicted instance. It assists clinicians with knowledge about the precise features used to diagnose a certain patient.
