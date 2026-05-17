@@ -58,22 +58,21 @@ We viewed to compare our work against other recent works that also employed seve
 \centering
 \caption{{Comparison with other methods in recent studies using Tabular Data}}
 \label{tab:comparison}
-\resizebox{\columnwidth}{!}{
-\begin{tabular}{lllcc}
+\begin{tabular}{llcc}
 \toprule
-\textbf{Reference} & \textbf{Technique/Best Model} & \textbf{Model Type} & \textbf{Accuracy} & \textbf{XAI} \\
+\textbf{Reference} & \textbf{Technique/Best Model} & \textbf{Accuracy} & \textbf{XAI} \\
 \midrule
-Esen et al. \cite{esen2024early} & GB & GB & 85.42\% & No \\
-Akben et al. \cite{akben2025new} & A New Ensemble Learning Approach for Non-Invasive Gallstone Risk Prediction & Ensemble & 88.40\% & No \\
-Jamal et al. \cite{jamal2025optimized} & An Optimized Machine Learning Framework Using Slime Mould Algorithm... & SVM & 80.21\% & No \\
-Sarker et al. \cite{sarker2025gallstone} & RF & RF & 81.25\% & Yes \\
-Zeqo et al. \cite{zeqo2024metaheuristic} & ANN & ANN & 86.10\% & No \\
-Indirani et al. \cite{indirani2025gallstone}& XGB & XGB & 87.50\% & Yes \\
-Li et al. \cite{li2025feature} & Ensemble (RF, XGB ,SVM) & Ensemble & 81.20\% & No \\
+Esen et al. \cite{esen2024early} & GB & 85.42\% & No \\
+Hossain et al. \cite{hossain2025new} & Ensemble (XGB, RF, KNN) & 88.40\% & No \\
+Jamal et al. \cite{jamal2025optimized} & SVM & 80.21\% & No \\
+Sarker et al. \cite{sarker2025gallstone} & RF & 81.25\% & Yes \\
+Zeqo et al. \cite{zeqo2024metaheuristic} & ANN & 86.10\% & No \\
+Indirani et al. \cite{indirani2025gallstone}& XGB & 87.50\% & Yes \\
+Li et al. \cite{li2025feature} & Ensemble (RF, XGB, SVM) & 81.20\% & No \\
 \midrule
-\textbf{Our Model} & \textbf{XGB} & \textbf{XGB} & \textbf{89.06\%} & \textbf{Yes} \\
+\textbf{Our Model} & \textbf{XGB} & \textbf{89.06\%} & \textbf{Yes} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
@@ -96,6 +95,6 @@ Concisely, all the features are ranked in the order of the descending ranking in
 \label{fig:lime_plot}
 \end{figure}
 
-The local explanation of Figure \ref{fig:lime_plot} LIME visualization affirms a local explanation of a single patient prediction of gallstone status where 0 = No Gallstone and 1 = Gallstone. The probability of Gallstone in this case based on the model is high, 0.99. The LIME plot is used to determine the contribution of individual features to the prediction and the orange bars represent features contributing to a higher Gallstone and blue bars to a higher No Gallstone class.
+The local explanation of Figure \ref{fig:lime_plot} LIME visualization affirms a local explanation of a single patient prediction of gallstone status where 0 = Gallstone and 1 = No Gallstone. The probability of No Gallstone in this case based on the model is high, 0.99. The LIME plot is used to determine the contribution of individual features to the prediction and the orange bars represent features contributing to a higher probability of No Gallstone and blue bars to a higher Gallstone class.
 
-C-Reactive Protein (CRP) and Vitamin D are the most influential feature in the determination of the gallstone. Conversely, Extracellular Fluid/Total Body Water (ECF/TBW), Creatinine, Alkaline Phosphatase (ALP) and Intracellular Water (ICW) contribute to the No Gallstone category. Altogether, the use of LIME will assist in clarifying the impact that certain biomarkers have on the decision made by the model related to a particular patient to enhance the clarity and comprehensibility of the prediction.
+C-Reactive Protein (CRP) and Vitamin D are the most influential feature in the determination of the no gallstone status. Conversely, Extracellular Fluid/Total Body Water (ECF/TBW), Creatinine, Alkaline Phosphatase (ALP) and Intracellular Water (ICW) cotribute to the Gallstone category. Altogether, the use of LIME will assist in clarifying the impact that certain biomarkers have on the decision made by the model related to a particular patient to enhance the clarity and comprehensibility of the prediction.

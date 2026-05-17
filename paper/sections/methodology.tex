@@ -2,6 +2,8 @@
 
 \subsection{Overview of Proposed Methodology}
 
+The presented approach takes a systematic machine learning flow, as illustrated in Figure \ref{fig:methodology_flowchart}, to forecast gallstone disease through the use of clinical and bioimpedance-related data.
+
 \textbf{1. Data Cleaning and Visualization} \\
 Data was initially analyzed in order to see how each attribute was distributed and how it was quality. The data cleaning operations were used to determine and address missing values, duplicate data, and possible inconsistencies. This was done by visualization tools like distribution plots, scatter plots and other exploratory tools to gain some understanding in the distribution of features and the overall data characteristics.
 
@@ -10,6 +12,13 @@ Data preprocessing was performed to prepare the dataset for machine learning mod
 
 \textbf{3. Split Dataset} \\
 The cleaned dataset was separated into training and test sets in the 80 percent 20 percent ratio respectively to analyze the model performance.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/Methodology Flowchart.png}
+\caption{Suggested flowchart of a methodology to predict the presence of gallstones disease.}
+\label{fig:methodology_flowchart}
+\end{figure}
 
 \textbf{4. Train, Test, and Select Best Model} \\
 In this stage, ten different machine learning models were applied to identify the model with the highest accuracy. These models were XGB, GB, LR, RF, ABC, DT, SVM, SGD, KNN and NB. XGB was chosen as the most effective model after comparing the accuracy among all the models.
@@ -20,5 +29,81 @@ After selecting XGB as the best model based on accuracy, grid search tuning was 
 \textbf{6. Cross Validation} \\
 To ensure model reliability and generalization, k-fold cross-validation was applied during the training time, where the value of k was set to 5. In this technique, the training dataset is divided into five folds, and the model is trained and validated iteratively across these folds. The final performance is obtained by averaging each results, which decreases bias and overfitting at the same time improving model stability.
 
-\textbf{7. Explainable AI Analysis} \\
+
+\textbf{XGB (XGBoost)} \\
+XGBoost is a gradient boosting algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees.
+
+\textbf{GB (Gradient Boosting)} \\
+Gradient Boosting models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners.
+
+\textbf{LR (Logistic Regression)} \\
+Logistic Regression is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label.
+
+\textbf{RF (Random Forest)} \\
+Random Forest is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression).
+
+\textbf{ABC (AdaBoost Classifier)} \\
+AdaBoost constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners.
+
+\textbf{KNN (K-Nearest Neighbors)} \\
+K-Nearest Neighbors is an algorithm that is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned.
+
+\textbf{SVM (Support Vector Machine)} \\
+Support Vector Machine finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation.
+
+\textbf{SGD (Stochastic Gradient Descent)} \\
+Stochastic Gradient Descent is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets.
+
+\textbf{DT (Decision Tree)} \\
+Decision Tree breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
+
+\textbf{NB (Naive Bayes)} \\
+Naive Bayes is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
+
+\subsection{Performance Measure Techniques}
+
+To evaluate the performance of the binary classification models, Accuracy, Precision, Recall, and F1-score were computed based on the confusion matrix. Let:
+\begin{itemize}
+    \item \textbf{TP (True Positive)}: Correctly predicted gallstone cases (1)
+    \item \textbf{TN (True Negative)}: Correctly predicted non-gallstone cases (0)
+    \item \textbf{FP (False Positive)}: Incorrectly predicted gallstone cases
+    \item \textbf{FN (False Negative)}: Missed gallstone cases
+\end{itemize}
+
+\textbf{Accuracy} \\
+Accuracy measures the overall proportion of correctly classified instances among all samples. It provides a general indication of model performance.
+\begin{equation}
+Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+Although accuracy gives an overall assessment, it may be misleading when the dataset is imbalanced.
+
+\textbf{Precision} \\
+Precision measures the proportion of correctly predicted positive cases among all predicted positive cases. It reflects the reliability of positive predictions.
+\begin{equation}
+Precision = \frac{TP}{TP + FP}
+\end{equation}
+In the context of gallstone prediction, high precision indicates that when the model predicts gallstone presence (1), it is likely to be correct.
+
+\textbf{Recall (Sensitivity)} \\
+Recall, also known as sensitivity, measures the proportion of actual positive cases that are correctly identified by the model.
+\begin{equation}
+Recall = \frac{TP}{TP + FN}
+\end{equation}
+For medical diagnosis tasks, recall is particularly important, as it reflects the model's ability to correctly detect patients with gallstone disease.
+
+\textbf{F1-Score} \\
+The F1-score is the harmonic mean of precision and recall. It provides a balanced evaluation when both false positives and false negatives are important.
+\begin{equation}
+F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
+\end{equation}
+The F1-score is especially useful in binary medical classification problems where a trade-off exists between precision and recall.
+
+\subsection{Description of the Explainable AI tools}
+
 Lastly, the model performance was assessed, and explainable artificial intelligence techniques, including SHAP and LIME, were used to interpret the model's predictions process and make the results more understandable and trustworthy for users.
+
+\textbf{SHAP} \\
+SHAP (SHapley Additive exPlanations) is a tool that helps us look inside complex machine learning models to see exactly how they make decisions. Based on game theory, it calculates how much each patient feature (like CRP or vitamins) contributes to the final prediction. What makes SHAP so helpful is that it shows us the big picture---which symptoms matter most overall---as well as the specific details of why the model flagged a particular patient. In medical cases like disease tracking, this kind of transparency is crucial because it allows doctors to clearly see and trust the reasoning behind a diagnosis.
+
+\textbf{LIME} \\
+LIME (Local Interpretable Model-agnostic Explanations) is another technique we use to break down how our model thinks, but it focuses on one patient at a time. Instead of trying to explain the entire complex model, LIME creates a simple, straightforward explanation for a single prediction. It does this by making tiny changes to a patient's data to see how the prediction reacts, revealing exactly which features drove that specific result. For healthcare professionals, LIME is incredibly valuable because it provides clear, personalized reasons for why a patient was diagnosed, making the AI's predictions much easier to understand in the clinic.
