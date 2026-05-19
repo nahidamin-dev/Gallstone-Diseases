@@ -2,7 +2,7 @@
 
 \subsection{Overview of Proposed Methodology}
 
-The presented approach takes a systematic machine learning flow, as illustrated in Figure \ref{fig:methodology_flowchart}, to forecast gallstone disease through the use of clinical and bioimpedance-related data.
+The presented approach takes a systematic ML flow, as illustrated in Figure \ref{fig:methodology_flowchart}, to forecast GD through the use of clinical and bioimpedance-related data.
 
 \textbf{1. Data Cleaning and Visualization} \\
 Data was initially analyzed in order to see how each attribute was distributed and how it was quality. The data cleaning operations were used to determine and address missing values, duplicate data, and possible inconsistencies. This was done by visualization tools like distribution plots, scatter plots and other exploratory tools to gain some understanding in the distribution of features and the overall data characteristics.
@@ -21,7 +21,7 @@ The cleaned dataset was separated into training and test sets in the 80 percent 
 \end{figure}
 
 \textbf{4. Train, Test, and Select Best Model} \\
-In this stage, ten different machine learning models were applied to identify the model with the highest accuracy. These models were XGB, GB, LR, RF, ABC, DT, SVM, SGD, KNN and NB. XGB was chosen as the most effective model after comparing the accuracy among all the models.
+In this stage, ten different machine learning models were applied to train , test and identify the model with the highest accuracy. These models were XGB, GB, Logistic Regression(LR), Random Forest(RF), AdaBoost Classifier(ABC), Decision Tree(DT), SVM, Support Vector Machine(SGD), Stochastic Gradient Descent(KNN) and Na\"ive Bayes(NB). XGB was chosen as the most effective model after comparing the accuracy among all the models.
 
 \textbf{5. Hyperparameter Tuning} \\
 After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
@@ -29,36 +29,39 @@ After selecting XGB as the best model based on accuracy, grid search tuning was 
 \textbf{6. Cross Validation} \\
 To ensure model reliability and generalization, k-fold cross-validation was applied during the training time, where the value of k was set to 5. In this technique, the training dataset is divided into five folds, and the model is trained and validated iteratively across these folds. The final performance is obtained by averaging each results, which decreases bias and overfitting at the same time improving model stability.
 
+Lastly, the model performance was assessed, and explainable artificial intelligence techniques, including SHAP and LIME, were used to interpret the model's predictions process and make the results more understandable and trustworthy for users.
 
-\textbf{XGB (XGBoost)} \\
-XGBoost is a gradient boosting algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees.
+\subsection{Description of the ML Algorithms}
 
-\textbf{GB (Gradient Boosting)} \\
-Gradient Boosting models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners.
+\textbf{XGB} \\
+XGBoost is a ML algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees.
 
-\textbf{LR (Logistic Regression)} \\
-Logistic Regression is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label.
+\textbf{GB} \\
+GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners.
 
-\textbf{RF (Random Forest)} \\
-Random Forest is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression).
+\textbf{LR} \\
+LR is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label.
 
-\textbf{ABC (AdaBoost Classifier)} \\
-AdaBoost constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners.
+\textbf{RF} \\
+RF is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression).
 
-\textbf{KNN (K-Nearest Neighbors)} \\
-K-Nearest Neighbors is an algorithm that is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned.
+\textbf{ABC} \\
+This model constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners.
 
-\textbf{SVM (Support Vector Machine)} \\
-Support Vector Machine finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation.
+\textbf{KNN} \\
+KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned.
 
-\textbf{SGD (Stochastic Gradient Descent)} \\
-Stochastic Gradient Descent is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets.
+\textbf{SVM} \\
+This ML model finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation.
 
-\textbf{DT (Decision Tree)} \\
-Decision Tree breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
+\textbf{SGD} \\
+SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets.
 
-\textbf{NB (Naive Bayes)} \\
-Naive Bayes is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
+\textbf{DT} \\
+DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
+
+\textbf{NB} \\
+This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
 
 \subsection{Performance Measure Techniques}
 
@@ -89,7 +92,7 @@ Recall, also known as sensitivity, measures the proportion of actual positive ca
 \begin{equation}
 Recall = \frac{TP}{TP + FN}
 \end{equation}
-For medical diagnosis tasks, recall is particularly important, as it reflects the model's ability to correctly detect patients with gallstone disease.
+For medical diagnosis tasks, recall is particularly important, as it reflects the model's ability to correctly detect patients with GD.
 
 \textbf{F1-Score} \\
 The F1-score is the harmonic mean of precision and recall. It provides a balanced evaluation when both false positives and false negatives are important.
@@ -100,10 +103,8 @@ The F1-score is especially useful in binary medical classification problems wher
 
 \subsection{Description of the Explainable AI tools}
 
-Lastly, the model performance was assessed, and explainable artificial intelligence techniques, including SHAP and LIME, were used to interpret the model's predictions process and make the results more understandable and trustworthy for users.
-
 \textbf{SHAP} \\
-SHAP (SHapley Additive exPlanations) is a tool that helps us look inside complex machine learning models to see exactly how they make decisions. Based on game theory, it calculates how much each patient feature (like CRP or vitamins) contributes to the final prediction. What makes SHAP so helpful is that it shows us the big picture---which symptoms matter most overall---as well as the specific details of why the model flagged a particular patient. In medical cases like disease tracking, this kind of transparency is crucial because it allows doctors to clearly see and trust the reasoning behind a diagnosis.
+SHAP is a tool that helps us look inside complex ML models to see exactly how they make decisions. Based on game theory, it calculates how much each feature contributes to the final prediction. The plot ranks the features one by one, based on their contribution to the model prediction. It also offers transparency of which features are less important and which are more crucial, ultimately making the model easier to interpret.
 
 \textbf{LIME} \\
-LIME (Local Interpretable Model-agnostic Explanations) is another technique we use to break down how our model thinks, but it focuses on one patient at a time. Instead of trying to explain the entire complex model, LIME creates a simple, straightforward explanation for a single prediction. It does this by making tiny changes to a patient's data to see how the prediction reacts, revealing exactly which features drove that specific result. For healthcare professionals, LIME is incredibly valuable because it provides clear, personalized reasons for why a patient was diagnosed, making the AI's predictions much easier to understand in the clinic.
+LIME is another technique we use to break down how our model thinks, but it focuses on one instance at a time. Instead of trying to explain the entire complex model, LIME creates a simple, straightforward explanation for a single prediction. It does this by making tiny changes to data to see how the prediction reacts, revealing exactly which features drove that specific result.
