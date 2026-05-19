@@ -32,7 +32,7 @@ The cleaned dataset was separated into training and test sets in the 80 percent 
 \end{figure}
 
 \textbf{4. Train, Test, and Select Best Model} \\
-In this stage, ten different machine learning models were applied to train , test and identify the model with the highest accuracy. These models were XGB, GB, Logistic Regression(LR), Random Forest(RF), AdaBoost Classifier(ABC), Decision Tree(DT), SVM, Support Vector Machine(SGD), Stochastic Gradient Descent(KNN) and Na\"ive Bayes(NB). XGB was chosen as the most effective model after comparing the accuracy among all the models.
+In this stage, ten different machine learning models were applied to train , test and identify the model with the highest accuracy. These models were XGB, GB, Logistic Regression (LR), Random Forest (RF), AdaBoost Classifier (ABC), Decision Tree (DT), SVM, Support Vector Machine (SGD), Stochastic Gradient Descent (KNN) and Na\"ive Bayes (NB). XGB was chosen as the most effective model after comparing the accuracy among all the models.
 
 \textbf{5. Hyperparameter Tuning} \\
 After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
@@ -45,34 +45,34 @@ Lastly, the model performance was assessed, and explainable artificial intellige
 \subsection{Description of the ML Algorithms}
 
 \textbf{XGB} \\
-XGBoost is a ML algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees.
+XGBoost is a ML algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees \cite{chen2016xgboost}.
 
 \textbf{GB} \\
-GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners.
+GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners \cite{friedman2001greedy}.
 
 \textbf{LR} \\
-LR is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label.
+LR is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label \cite{bishop2006pattern}.
 
 \textbf{RF} \\
-RF is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression).
+RF is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression) \cite{breiman2001random}.
 
 \textbf{ABC} \\
-This model constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners.
+This model constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners \cite{freund1997decision}.
 
 \textbf{KNN} \\
-KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned.
+KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned \cite{cover1967nearest}.
 
 \textbf{SVM} \\
-This ML model finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation.
+This ML model finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation \cite{bennett2000optimization}.
 
 \textbf{SGD} \\
-SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets.
+SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets \cite{bottou2010large}.
 
 \textbf{DT} \\
-DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
+DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf \cite{quinlan1986induction}.
 
 \textbf{NB} \\
-This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
+This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction \cite{bishop2006pattern}.
 
 \subsection{Performance Measure Techniques}
 
