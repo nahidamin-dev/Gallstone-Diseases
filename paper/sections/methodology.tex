@@ -6,7 +6,7 @@ The dataset used in this study consisted of 329 patient samples collected from t
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.48\textwidth]{figures/data_set.png}
+\includegraphics[width=0.33\textwidth]{figures/data_set.png}
 \caption{Distribution of Gallstone Status.}
 \label{fig:dataset_distribution}
 \end{figure}
@@ -16,7 +16,7 @@ The dataset used in this study consisted of 329 patient samples collected from t
 The presented approach takes a systematic ML flow, as illustrated in Figure \ref{fig:methodology_flowchart}, to forecast GD through the use of clinical and bioimpedance-related data.
 
 \textbf{1. Data Cleaning and Visualization} \\
-Data was initially analyzed in order to see how each attribute was distributed and how it was quality. The data cleaning operations were used to determine and address missing values, duplicate data, and possible inconsistencies. This was done by visualization tools like distribution plots, scatter plots and other exploratory tools to gain some understanding in the distribution of features and the overall data characteristics.
+Data was analyzed for missing values, duplicates, and inconsistencies. Distribution and scatter plots were used to explore feature characteristics.
 
 \textbf{2. Preprocessing} \\
 Data preprocessing was performed to prepare the dataset for machine learning modeling. This step involved outlier detection and capping with the IQR method, feature selection with the correlation-based filtering by eliminating features with the correlation coefficient bigger than 0.90, and feature scaling with the standardization techniques.
@@ -26,7 +26,7 @@ The cleaned dataset was separated into training and test sets in the 80 percent 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.48\textwidth]{figures/Methodology Flowchart.png}
+\includegraphics[width=0.42\textwidth]{figures/Methodology Flowchart.png}
 \caption{Suggested flowchart of a methodology to predict the presence of gallstones disease.}
 \label{fig:methodology_flowchart}
 \end{figure}
@@ -38,9 +38,7 @@ In this stage, ten different machine learning models were applied to train , tes
 After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
 
 \textbf{6. Cross Validation} \\
-To ensure model reliability and generalization, k-fold cross-validation was applied during the training time, where the value of k was set to 5. In this technique, the training dataset is divided into five folds, and the model is trained and validated iteratively across these folds. The final performance is obtained by averaging each results, which decreases bias and overfitting at the same time improving model stability.
-
-Lastly, the model performance was assessed, and explainable artificial intelligence techniques, including SHAP and LIME, were used to interpret the model's predictions process and make the results more understandable and trustworthy for users.
+Five-fold cross-validation was applied to ensure generalization, averaging performance across folds to reduce bias and overfitting. Finally, SHAP and LIME were applied to interpret predictions and improve clinical trustworthiness.
 
 \subsection{Description of the ML Algorithms}
 
@@ -49,15 +47,6 @@ XGBoost is a ML algorithm, which constructs multiple decision trees consecutivel
 
 \textbf{GB} \\
 GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners \cite{friedman2001greedy}.
-
-\textbf{LR} \\
-LR is a linear classification algorithm that estimates the probability of a class using a logistic (sigmoid) function.It calculates a weighted average of the input features then through the sigmoid function. Output probability is then utilized to give a class label \cite{bishop2006pattern}.
-
-\textbf{RF} \\
-RF is a type of ensemble technique which builds numerous decision trees when the sample size of data and features is randomly selected. The trees make their predictions separately. The last prediction is reached through a majority vote (classification) or an average vote (regression) \cite{breiman2001random}.
-
-\textbf{ABC} \\
-This model constructs a chain of weak learners which is typically decision trees. Misclassified samples are assigned more weights after each iteration to ensure that the subsequent model puts more emphasis on them.The final prediction is a weighted combination of all learners \cite{freund1997decision}.
 
 \textbf{KNN} \\
 KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned \cite{cover1967nearest}.
@@ -89,33 +78,30 @@ Accuracy measures the overall proportion of correctly classified instances among
 \begin{equation}
 Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
 \end{equation}
-Although accuracy gives an overall assessment, it may be misleading when the dataset is imbalanced.
+Although accuracy may be misleading on imbalanced datasets.
 
 \textbf{Precision} \\
-Precision measures the proportion of correctly predicted positive cases among all predicted positive cases. It reflects the reliability of positive predictions.
+Precision is the proportion of correctly predicted positives among all predicted positives.
 \begin{equation}
 Precision = \frac{TP}{TP + FP}
 \end{equation}
-In the context of gallstone prediction, high precision indicates that when the model predicts gallstone presence (1), it is likely to be correct.
 
 \textbf{Recall (Sensitivity)} \\
-Recall, also known as sensitivity, measures the proportion of actual positive cases that are correctly identified by the model.
+Recall measures the proportion of actual positives correctly identified; critical for medical diagnosis.
 \begin{equation}
 Recall = \frac{TP}{TP + FN}
 \end{equation}
-For medical diagnosis tasks, recall is particularly important, as it reflects the model's ability to correctly detect patients with GD.
 
 \textbf{F1-Score} \\
-The F1-score is the harmonic mean of precision and recall. It provides a balanced evaluation when both false positives and false negatives are important.
+F1-Score is the harmonic mean of precision and recall, balancing both metrics.
 \begin{equation}
 F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 \end{equation}
-The F1-score is especially useful in binary medical classification problems where a trade-off exists between precision and recall.
 
 \subsection{Description of the Explainable AI tools}
 
 \textbf{SHAP} \\
-SHAP is a tool that helps us look inside complex ML models to see exactly how they make decisions. Based on game theory, it calculates how much each feature contributes to the final prediction. The plot ranks the features one by one, based on their contribution to the model prediction. It also offers transparency of which features are less important and which are more crucial, ultimately making the model easier to interpret.
+SHAP uses game theory to quantify each feature's contribution to model predictions globally, ranking features by their overall importance.
 
 \textbf{LIME} \\
-LIME is another technique we use to break down how our model thinks, but it focuses on one instance at a time. Instead of trying to explain the entire complex model, LIME creates a simple, straightforward explanation for a single prediction. It does this by making tiny changes to data to see how the prediction reacts, revealing exactly which features drove that specific result.
+LIME explains individual predictions by perturbing input data locally and fitting a simple interpretable model to approximate the complex one.
