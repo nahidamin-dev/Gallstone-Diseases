@@ -30,6 +30,7 @@ Table \ref{tab:top_models} tracks the accuracy of the three top-performing model
 \centering
 \caption{Accuracy of Top-Performing Models Across Processing Stages}
 \label{tab:top_models}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccc}
 \toprule
 \textbf{Model} & \textbf{Baseline (\%)} & \textbf{After Preprocessing (\%)} & \textbf{After Tuning (\%)} \\
@@ -38,7 +39,8 @@ XGBoost (XGB) & 85.93 & 87.50 & 89.06 \\
 Logistic Regression (LR) & 79.68 & 85.93 & 85.93 \\
 SGD Classifier (SGD) & 67.18 & 82.81 & 83.33 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
