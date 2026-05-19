@@ -24,6 +24,23 @@ After data cleaning and preprocessing, we applied 10 different machine learning 
 \end{tabular}
 \end{table}
 
+Table \ref{tab:top_models} tracks the accuracy of the three top-performing models across each processing stage. At baseline, XGBoost led with 85.93\%, while LR and SGD scored 79.68\% and 67.18\% respectively. After preprocessing, all three models improved considerably. Following hyperparameter tuning, XGBoost achieved its best accuracy of 89.06\%, confirming it as the optimal model for this study.
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy of Top-Performing Models Across Processing Stages}
+\label{tab:top_models}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Baseline (\%)} & \textbf{After Preprocessing (\%)} & \textbf{After Tuning (\%)} \\
+\midrule
+XGBoost (XGB) & 85.93 & 87.50 & 89.06 \\
+Logistic Regression (LR) & 79.68 & 85.93 & 85.93 \\
+SGD Classifier (SGD) & 67.18 & 82.81 & 83.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{table}[htbp]
 \centering
 \caption{Hyperparameter Tuning and Performance Metrics for XGBoost Classifier}
@@ -97,3 +114,5 @@ Concisely, all the features are ranked in the order of the descending ranking in
 The local explanation of Figure \ref{fig:lime_plot} LIME visualization affirms a local explanation of a single patient prediction of gallstone status where 0 = Gallstone and 1 = No Gallstone. The probability of No Gallstone in this case based on the model is high, 0.99. The LIME plot is used to determine the contribution of individual features to the prediction and the orange bars represent features contributing to a higher probability of No Gallstone and blue bars to a higher Gallstone class.
 
 C-Reactive Protein (CRP) and Vitamin D are the most influential feature in the determination of the no gallstone status. Conversely, Extracellular Fluid/Total Body Water (ECF/TBW), Creatinine, Alkaline Phosphatase (ALP) and Intracellular Water (ICW) cotribute to the Gallstone category. Altogether, the use of LIME will assist in clarifying the impact that certain biomarkers have on the decision made by the model related to a particular patient to enhance the clarity and comprehensibility of the prediction.
+
+Although LIME explanations were demonstrated for a representative patient case, future work will include broader interpretability validation across a larger number of patient instances to further evaluate explanation consistency and clinical reliability.
