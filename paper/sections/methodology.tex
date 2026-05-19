@@ -17,9 +17,11 @@ The presented approach takes a systematic ML flow, as illustrated in Figure \ref
 
 \textbf{1. Data Cleaning and Visualization} \\
 Data was analyzed for missing values, duplicates, and inconsistencies. Distribution and scatter plots were used to explore feature characteristics.
+The baseline performance of all models was evaluated using the original dataset before applying preprocessing techniques. Among the evaluated models, XGBoost scored the highest baseline accuracy of 85.93\%. These results established the initial benchmark for subsequent analysis, as summarized in Table~\ref{tab:top_models}.
 
 \textbf{2. Preprocessing} \\
 Data preprocessing was performed to prepare the dataset for machine learning modeling. This step involved outlier detection and capping with the IQR method, feature selection with the correlation-based filtering by eliminating features with the correlation coefficient bigger than 0.90, and feature scaling with the standardization techniques.
+After applying preprocessing techniques, overall model performance improved significantly (Table~\ref{tab:top_models}). XGBoost achieved an accuracy of 87.50\%, while Logistic Regression and SGD reached 85.93\% and 82.81\%, respectively.
 
 \textbf{3. Split Dataset} \\
 The cleaned dataset was separated into training and test sets in the 80 percent 20 percent ratio respectively to analyze the model performance.
@@ -36,6 +38,7 @@ In this stage, ten different machine learning models were applied to train , tes
 
 \textbf{5. Hyperparameter Tuning} \\
 After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
+Following optimization, XGBoost achieved the highest accuracy of 89.06\%, outperforming the other models. The tuned SGD classifier also showed a slight improvement, reaching an accuracy of 83.33\%.
 
 \textbf{6. Cross Validation} \\
 Five-fold cross-validation was applied to ensure generalization, averaging performance across folds to reduce bias and overfitting. Finally, SHAP and LIME were applied to interpret predictions and improve clinical trustworthiness.
