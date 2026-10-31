@@ -49,22 +49,22 @@ Five-fold cross-validation was applied to ensure generalization, averaging perfo
 XGBoost is a ML algorithm, which constructs multiple decision trees consecutively. The new trees aim at correcting the mistakes of the last trees through gradient descent optimization. The last prediction is the weighted average of the trees \cite{chen2016xgboost}.
 
 \textbf{GB} \\
-GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model.It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners \cite{friedman2001greedy}.
+GB models are constructed one after another, and each successive tree attempts to minimize the errors of the former model. It optimizes a loss function using gradient descent. Predictions are obtained by summing outputs of all weak learners.
 
 \textbf{KNN} \\
-KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it.It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned \cite{cover1967nearest}.
+KNN is based on distance, and it uses the labels of the nearest neighbors of a sample in the feature space to classify it. It compares the new sample and training samples with respect to distances (usually Euclidean). The class with the majority among the K nearest neighbors is assigned.
 
 \textbf{SVM} \\
-This ML model finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation \cite{bennett2000optimization}.
+This ML model finds the optimal hyperplane that maximizes the margin between different classes. Only a subset of training points called support vectors determines the boundary. Kernel functions can map data to higher dimensions to handle non-linear separation.
 
 \textbf{SGD} \\
-SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another.This makes training faster for large datasets \cite{bottou2010large}.
+SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another. This makes training faster for large datasets.
 
 \textbf{DT} \\
-DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy).Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf \cite{quinlan1986induction}.
+DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy). Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
 
 \textbf{NB} \\
-This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction \cite{bishop2006pattern}.
+This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
 
 \subsection{Performance Measure Techniques}
 

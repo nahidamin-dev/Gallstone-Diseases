@@ -2,31 +2,31 @@
 
 \subsection{Background and Motivation}
 
-Gallstone disease (GD) is among the most frequent digestive disorders, impacting about 10-15\% of the global adult population \cite{peery2024global, lammert2016gallstone}. It develops when solid, pebble-like deposits—chiefly composed of cholesterol—form inside the gallbladder \cite{wang2020gallstones}. Although many people with gallstones never experience any symptoms, the condition can lead to severe complications such as abdominal pain, inflammation, and biliary obstruction if left untreated \cite{portincasa2006gallstone}.
+Gallstone disease (GD) is one of the most common digestive diseases, affecting roughly 10-15\% of the global population of adults \cite{peery2024global}. It occurs due to the formation of solid pebbles or stones in the gall bladder, which are mostly made of cholesterol. While some gallstone sufferers do not have any symptoms, when they do, they can result in severe complications including abdominal pain, inflammation and biliary obstruction \cite{portincasa2006gallstone}.
 
-Because gallstone formation is influenced by a mix of genetics, diet, and lifestyle factors, predicting individual risk remains challenging \cite{di2020gallstone}. Beyond the physical discomfort, this disease creates a substantial economic burden through diagnostic tests, medical treatments, and surgical gallbladder removal \cite{abraham2014epidemiology, sanders2012prevalence}. Identifying high-risk patients early on is essential, as it allows physicians to intervene and potentially prevent these complications from developing.
+Predicting individual risk of gallstones is difficult, due to a combination of genetic, dietary and lifestyle factors. In addition to pain, this disease imposes a significant economic cost due to the diagnostic work-up, treatment and surgical removal of the gall bladder \cite{abraham2014epidemiology}. Physicians must recognize at an early stage those patients who are at risk for such complications, so that interventions can be made to prevent them from occurring.
 
 \subsection{Problem Statement}
 
 Traditionally, physicians assess gallstone risk using broad indicators like age, gender, and Body Mass Index (BMI) \cite{grundy2016gallstone}. However, these basic metrics often fail to capture the complex, underlying relationships between the various clinical and biochemical signals that drive stone formation. Machine learning (ML) offers a strong alternative to address this, given its ability to process multiple variables at once and uncover hidden predictive patterns \cite{johnson2018gallstone}.
 
-The main obstacle to deploying advanced ML algorithms in clinical settings is their frequent "black box" nature \cite{price2018black}. Even when a model guarantees high accuracy, medical professionals may hesitate to use it if they cannot understand the reasoning behind a specific diagnosis \cite{holzinger2017we}. This lack of transparency understandably raises ethical and safety concerns \cite{ahmad2023making, ribeiro2016should}. Ultimately, a genuinely effective gallstone prediction tool must combine high predictive accuracy with full interpretability.
+The main obstacle to deploying advanced ML algorithms in clinical settings is their frequent "black box" nature \cite{price2018black}. Even when a model guarantees high accuracy, medical professionals may hesitate to use it if they cannot understand the reasoning behind a specific diagnosis. This lack of transparency understandably raises ethical and safety concerns \cite{ahmad2023making}. Ultimately, a genuinely effective gallstone prediction tool must combine high predictive accuracy with full interpretability.
 
 \subsection{Research Objectives}
 
-The primary focus of this research is to build an accurate, transparent machine learning framework for gallstone disease prediction. Specifically, this study aims to:
+The main aim of this work is to develop an accurate and transparent machine learning-based system to predict gallstone disease. This study sets out to:
 
 \begin{enumerate}
-    \item Develop a machine learning pipeline using eXtreme Gradient Boosting (XGBoost) that analyzes clinical, biochemical, and body composition data to detect the presence of gallstones.
-    \item Benchmark the XGBoost model against other standard classification algorithms (GB, SVM, RF and others) to establish a clear performance baseline.
-    \item Apply Explainable AI (XAI) methods specifically SHapley Additive exPlanations (SHAP) and Local Interpretable Model Agnostic Explanations (LIME) to illustrate exactly how the model arrives at its decisions on both a global and patient-specific level.
-    \item Highlight the most crucial biomarkers driving gallstone formation, helping medical practitioners focus their attention on key risk factors.
+    \item Build machine learning pipeline to detect gallstones from clinical, biochemical and body composition data with eXtreme Gradient Boosting (XGBoost) algorithm.
+    \item Compare the performance of the XGBoost model with the other commonly used classification algorithms (GB, SVM, RF, and others) to set the performance baseline.
+    \item Use Explainable AI (XAI) techniques specifically SHapley Additive exPlanations (SHAP) and Local Interpretable Model Agnostic Explanations (LIME) so as to explain on both the global and patient-specific level exactly how the model reaches its decisions.
+    \item Identify the most important biomarkers associated with gallstones, allowing health care professionals to target their efforts on key risk factors.
 \end{enumerate}
 
 \subsection{Significance of the Study}
 
-This study attempts to bridge a major gap in medical AI by showing that superior predictive performance does not have to come at the cost of clinical transparency \cite{chen2024early, adadi2020explainable}. By accurately forecasting gallstone risk and clearly explaining the underlying reasons for each prediction, the proposed framework serves as a practical, reliable decision-support tool for healthcare workers.
+This study is a first step to close this significant medical AI research gap, by demonstrating that better predictive results can be achieved without compromising clinical transparency \cite{chen2024early}. The proposed framework could be a decision-support tool for healthcare workers that accurately predicts gallstone risk and clearly communicates the underlying reasons for each prediction.
 
-On a practical level, this system could allow doctors to identify high-risk individuals earlier, opening the door for targeted monitoring and tailored preventive care. Furthermore, the combination of advanced ML and XAI presented here could act as a template for building trustworthy diagnostic aids across a variety of other medical conditions \cite{tjoa2020survey}.
+Doctors can use this system to detect high-risk patients earlier, which can enable them to offer prevention and targeted monitoring. Moreover, this advanced ML and XAI framework could serve as a blueprint for the development of trustworthy diagnostic tools for a wide range of other health conditions \cite{tjoa2020survey}.
 
-The remainder of the paper is structured as follows: Section II provides a summary of related literature; Section III outlines the proposed methodology; Section IV discusses the experimental results; and Section V concludes the study and mentions future work.
+The successive sections of the paper are summarized as follows: Section II presents the summary of related literature, Section III presents the proposed methodology, Section IV presents the discussion of the experimental results and Section V presents the conclusion of the study and mentions future work.
