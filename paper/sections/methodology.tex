@@ -2,7 +2,7 @@
 
 \subsection{Dataset}
 
-A total of 329 patient samples were taken from Internal Medicine Outpatient Clinic of Ankara VM Medical Park Hospital and the dataset was used in this study. Among the patients, 161 were diagnosed with gallstone disease, while the remaining patients belonged to the non-gallstone group, resulting in a nearly balanced dataset. As illustrated in Fig. \ref{fig:dataset_distribution}, both gallstone and non-gallstone classes account for approximately 50\% of the total samples. The dataset includes 38 features containing demographic, bioimpedance, and laboratory information, which were used for gallstone prediction and explainable AI analysis. The study was ethically approved by the Ankara City Hospital Ethics Committee (E2-23-4632).
+The dataset of this paper consisted of 329 patient samples sourced from the Internal Medicine Outpatient Clinic of Ankara VM Medical Park Hospital. Among the participants, 161 were classified as GD, while the remaining patients belonged to the non-gallstone group, resulting in a nearly balanced dataset. As illustrated in Fig. \ref{fig:dataset_distribution}, both gallstone and non-gallstone classes account for approximately 50\% of the total samples. The dataset comprises 38 features containing demographic, biophysical, and clinical information for gallstone prediction and explainable AI analysis.
 
 \begin{figure}[htbp]
 \centering
@@ -17,10 +17,10 @@ The presented approach takes a systematic ML flow, as illustrated in Figure \ref
 
 \textbf{1. Data Cleaning and Visualization} \\
 Data was analyzed for missing values, duplicates, and inconsistencies. Distribution and scatter plots were used to explore feature characteristics.
-The baseline performance of all models was evaluated using the original dataset before applying preprocessing techniques. Among the evaluated models, XGBoost scored the highest baseline accuracy of 85.93\%. These results established the initial benchmark for subsequent analysis, as summarized in Table~\ref{tab:top_models}.
+The baseline performance of all models was evaluated using the original dataset before applying preprocessing techniques. Of all the tested models, XGBoost scored the maximum baseline accuracy of 85.93\%. These results established the initial benchmark for subsequent analysis, as summarized in Table~\ref{tab:top_models}.
 
 \textbf{2. Preprocessing} \\
-Data preprocessing was performed to prepare the dataset for machine learning modeling. This step involved outlier detection and capping with the IQR method, feature selection with the correlation-based filtering by eliminating features with the correlation coefficient bigger than 0.90, and feature scaling with the standardization techniques.
+Data preprocessing was conducted to prepare the data for predictive modeling. This step involved outlier detection and capping with the IQR method, feature selection with the correlation-based filtering by eliminating features with the correlation coefficient bigger than 0.90, and feature scaling with the standardization techniques.
 After applying preprocessing techniques, overall model performance improved significantly (Table~\ref{tab:top_models}). XGBoost achieved an accuracy of 87.50\%, while Logistic Regression and SGD reached 85.93\% and 82.81\%, respectively.
 
 \textbf{3. Split Dataset} \\
@@ -29,16 +29,16 @@ The cleaned dataset was separated into training and test sets in the 80 percent 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.42\textwidth]{figures/Methodology Flowchart.png}
-\caption{Suggested flowchart of a methodology to predict the presence of gallstones disease.}
+\caption{Flowchart of a methodology to predict the presence of gallstones disease.}
 \label{fig:methodology_flowchart}
 \end{figure}
 
 \textbf{4. Train, Test, and Select Best Model} \\
-In this stage, ten different machine learning models were applied to train , test and identify the model with the highest accuracy. These models were XGB, GB, Logistic Regression (LR), Random Forest (RF), AdaBoost Classifier (ABC), Decision Tree (DT), SVM, Support Vector Machine (SGD), Stochastic Gradient Descent (KNN) and Na\"ive Bayes (NB). XGB was chosen as the most effective model after comparing the accuracy among all the models.
+In this stage, ten different ML models were applied to train , test and find the best model. These models were XGB, GB, Logistic Regression (LR), Random Forest (RF), AdaBoost Classifier (ABC), K-Nearest Neighbors (KNN), Decision Tree (DT), Support Vector Machine(SVM), Stochastic Gradient Descent(SGD), and Na\"ive Bayes (NB). XGB was chosen as the most effective model after comparing the accuracy among all the models.
 
 \textbf{5. Hyperparameter Tuning} \\
-After selecting XGB as the best model based on accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
-Following optimization, XGBoost achieved the highest accuracy of 89.06\%, outperforming the other models. The tuned SGD classifier also showed a slight improvement, reaching an accuracy of 83.33\%.
+After selecting XGB as the optimal model determined by accuracy, grid search tuning was performed to optimize the performance of the selected machine learning model.
+Following optimization, XGBoost achieved the highest accuracy of 89.06\%, outperforming the other models. The tuned SGD classifier also exhibited a modest improvement, reaching an accuracy of 83.33\%.
 
 \textbf{6. Cross Validation} \\
 Five-fold cross-validation was applied to ensure generalization, averaging performance across folds to reduce bias and overfitting. Finally, SHAP and LIME were applied to interpret predictions and improve clinical trustworthiness.
@@ -61,42 +61,42 @@ This ML model finds the optimal hyperplane that maximizes the margin between dif
 SGD is a method of optimization which is applied to model training with the minimization of a loss. It does not use the full set of data, but models their parameters with each sample (or small set of them) one after another. This makes training faster for large datasets.
 
 \textbf{DT} \\
-DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy). Each internal node represents a feature test and each leaf node represents a prediction. The model predicts by following the path from root to leaf.
+DT breaks the data into branches according to the values of a feature to reduce impurity values (Gini or entropy). Every internal node denotes a feature test, and leaf nodes indicate a prediction. The model predicts by following the path from root to leaf.
 
 \textbf{NB} \\
-This model is a probabilistic classifier; it operates on the Bayes theorem. It also makes an assumption that features are conditional independent with the label of the class. The class with the highest posterior probability is chosen as the prediction.
+This model is a prediction-based classifier; it operates on Bayes theorem.
 
 \subsection{Performance Measure Techniques}
 
-To evaluate the performance of the binary classification models, Accuracy, Precision, Recall, and F1-score were computed based on the confusion matrix. Let:
+To assess performance Accuracy, Precision, Recall, and F1-score were measured with the help of confusion matrix. Let:
 \begin{itemize}
-    \item \textbf{TP (True Positive)}: Correctly predicted gallstone cases (1)
-    \item \textbf{TN (True Negative)}: Correctly predicted non-gallstone cases (0)
-    \item \textbf{FP (False Positive)}: Incorrectly predicted gallstone cases
+    \item \textbf{TP (True Positive)}: Correctly classified gallstone cases.
+    \item \textbf{TN (True Negative)}: Correctly classified non-gallstone cases.
+    \item \textbf{FP (False Positive)}: Incorrectly classified gallstone cases
     \item \textbf{FN (False Negative)}: Missed gallstone cases
 \end{itemize}
 
 \textbf{Accuracy} \\
-Accuracy measures the overall proportion of correctly classified instances among all samples. It provides a general indication of model performance.
+Accuracy represents the overall proportion of correctly classified instances among all samples. 
 \begin{equation}
 Accuracy = \frac{TP + TN}{TP + TN + FP + FN}
 \end{equation}
 Although accuracy may be misleading on imbalanced datasets.
 
 \textbf{Precision} \\
-Precision is the proportion of correctly predicted positives among all predicted positives.
+Precision is the fraction of accurately predicted positives of all predicted positives.
 \begin{equation}
 Precision = \frac{TP}{TP + FP}
 \end{equation}
 
 \textbf{Recall (Sensitivity)} \\
-Recall measures the proportion of actual positives correctly identified; critical for medical diagnosis.
+Recall measures the percentage of actual positives accurately identified; critical for medical diagnosis.
 \begin{equation}
 Recall = \frac{TP}{TP + FN}
 \end{equation}
 
 \textbf{F1-Score} \\
-F1-Score is the harmonic mean of precision and recall, balancing both metrics.
+F1-Score is the harmonic mean of precision and recall, indicating a balance between both metrics.
 \begin{equation}
 F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 \end{equation}
@@ -104,7 +104,7 @@ F1\text{-}Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 \subsection{Description of the Explainable AI tools}
 
 \textbf{SHAP} \\
-SHAP uses game theory to quantify each feature's contribution to model predictions globally, ranking features by their overall importance.
+SHAP applies game theory to identify the importance of every feature and provide an overall ranking.
 
 \textbf{LIME} \\
-LIME explains individual predictions by perturbing input data locally and fitting a simple interpretable model to approximate the complex one.
+LIME explains individual predictions by perturbing input data locally and approximating the original model with a simpler, interpretable model.

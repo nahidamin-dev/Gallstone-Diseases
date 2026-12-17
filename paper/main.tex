@@ -1,58 +1,107 @@
-\documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
+\documentclass[sigconf]{acmart}
 
-% Include packages and custom definitions
+% ==========================================
+% ACM TOP MATTER SETTINGS
+% ==========================================
+
+\settopmatter{
+    printacmref=true,
+    printccs=true,
+    printfolios=true
+}
+
+% ==========================================
+% ICEFronT 2026 CONFERENCE INFORMATION
+% ==========================================
+
+\acmConference[ICEFronT '26]
+{International Conference on Engineering and Frontier Technologies 2026}
+{December 19--20, 2026}
+{Tangail, Bangladesh}
+
+\acmYear{2026}
+
+% ==========================================
+% PAPER INFORMATION
+% ==========================================
+
+\acmSubmissionID{797}
+
+
 \input{packages}
 
 \begin{document}
 
+% Suppress ACM running heads (author names and paper title) on every page.
+\fancypagestyle{standardpagestyle}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\fancypagestyle{firstpagestyle}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+\pagestyle{standardpagestyle}
+
 \title{Explainable AI for Early Gallstone Prediction: A Transparent XGBoost Approach using Clinical and Bioimpedance Data}
 
-\author{
-\IEEEauthorblockN{1\textsuperscript{st} Md. Shakiazzaman}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-mdshakiazzaman.shakil@gmail.com}
-\and
-\IEEEauthorblockN{2\textsuperscript{nd} Md. Nahid Amin}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-nahidamin266@gmail.com}
-\and
-\IEEEauthorblockN{3\textsuperscript{rd} Md. Mahmudul Islam}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-shimulmahmud4097@gmail.com}
-\and
-\IEEEauthorblockN{4\textsuperscript{th} Md. Emran Biswas}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-emran.hstu1999@gmail.com}
-\and
-\IEEEauthorblockN{5\textsuperscript{th} MD Foysal Hossen Rabby}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-rabbi443418@gmail.com}
-\and
-\IEEEauthorblockN{6\textsuperscript{th} Sajjad Hussain}
-\IEEEauthorblockA{\textit{Dept. of ECE} \\
-\textit{HSTU}\\
-Dinajpur, Bangladesh \\
-shuvosajjad70@gmail.com}
-}
+\author{Md. Shakiazzaman}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{mdshakiazzaman.shakil@gmail.com}
 
-\maketitle
+\author{Md. Nahid Amin}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{nahidamin266@gmail.com}
+
+\author{Md. Mahmudul Islam}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{shimulmahmud4097@gmail.com}
+
+\author{Md. Emran Biswas}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{emran.hstu1999@gmail.com}
+
+\author{MD Foysal Hossen Rabby}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{rabbi443418@gmail.com}
+
+\author{Sajjad Hussain}
+\affiliation{\institution{HSTU}\department{Dept. of ECE}\city{Dinajpur}\country{Bangladesh}}
+\email{shuvosajjad70@gmail.com}
 
 \input{sections/abstract}
 
-\begin{IEEEkeywords}
-Gallstone Disease, Machine Learning, XGBoost, Explainable AI, LIME, SHAP, Ensemble Learning, Medical Diagnosis, Classification
-\end{IEEEkeywords}
+% ==========================================
+% ACM COMPUTING CLASSIFICATION SYSTEM (CCS)
+% ==========================================
+
+\begin{CCSXML}
+<ccs2012>
+    <concept>
+        <concept_id>10010147.10010257.10010321</concept_id>
+        <concept_desc>Computing methodologies~Machine learning algorithms</concept_desc>
+        <concept_significance>500</concept_significance>
+    </concept>
+
+    <concept>
+        <concept_id>10010583.10010600.10010601</concept_id>
+        <concept_desc>Applied computing~Health informatics</concept_desc>
+        <concept_significance>300</concept_significance>
+    </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Machine learning algorithms}
+\ccsdesc[300]{Applied computing~Health informatics}
+
+% ACM author-supplied keywords (equivalent to the IEEE Index Terms list).
+\keywords{Gallstone Disease, Machine Learning, XGBoost, Explainable AI, LIME, SHAP, Ensemble Learning, Medical Diagnosis, Classification}
+
+\maketitle
 
 \input{sections/introduction}
 \input{sections/literature_review}
@@ -60,10 +109,7 @@ Gallstone Disease, Machine Learning, XGBoost, Explainable AI, LIME, SHAP, Ensemb
 \input{sections/results}
 \input{sections/conclusion}
 
-% \section*{Acknowledgment}
-% The authors would like to acknowledge their institution or specific funding agencies for supporting this research.
-
-\bibliographystyle{IEEEtran}
+\bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
 \end{document}
